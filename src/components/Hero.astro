@@ -1,0 +1,53 @@
+---
+import { site } from '@/data/site';
+---
+
+<section class="hero-orbit relative overflow-hidden bg-[radial-gradient(circle_at_20%_20%,#d1fae5_0,#ffffff_30%,#f8fafc_70%)]">
+  <div class="pointer-events-none absolute left-[8%] top-24 hidden h-20 w-20 rounded-full border border-emerald-200/80 motion-float sm:block"></div>
+  <div class="pointer-events-none absolute right-[12%] top-20 h-20 w-20 rounded-full bg-emerald-100/60 blur-2xl motion-float-delayed sm:h-28 sm:w-28"></div>
+  <div class="container-page grid items-center gap-10 py-12 sm:py-16 lg:min-h-[calc(100vh-4rem)] lg:grid-cols-[1.02fr_0.98fr]">
+    <div class="reveal">
+      <p class="eyebrow mb-4">Sekolah Digital Islami</p>
+      <h1 class="heading-xl">
+        Mencetak muslim kreatif, adaptif, dan siap menghadapi era digital.
+      </h1>
+      <p class="body-lead mt-6 max-w-2xl">{site.tagline}</p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href="/admission/" class="rounded-lg bg-emerald-600 px-6 py-3 text-center font-bold text-white shadow-soft transition hover:-translate-y-1 hover:bg-emerald-700">
+          Daftar PPDB
+        </a>
+        <a href="/programs/" class="rounded-lg border border-slate-300 bg-white/80 px-6 py-3 text-center font-bold text-navy-900 transition hover:-translate-y-1 hover:border-emerald-600 hover:text-emerald-700">
+          Lihat Program
+        </a>
+      </div>
+    </div>
+    <div class="reveal relative">
+      <div class="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-emerald-400/20 blur-xl motion-float"></div>
+      <div class="relative aspect-[4/3] min-h-[300px] overflow-hidden rounded-lg bg-navy-900 p-3 shadow-soft sm:min-h-0 sm:p-6">
+        <div class="absolute inset-0 bg-[linear-gradient(135deg,rgba(16,185,129,.30),transparent_40%),radial-gradient(circle_at_75%_25%,rgba(255,255,255,.18),transparent_26%)]"></div>
+        <div class="relative grid h-full rounded-lg border border-white/10 bg-white/10 p-3 text-white backdrop-blur sm:p-4">
+          <div class="grid grid-cols-2 gap-3 sm:gap-4">
+            <div class="rounded-lg bg-white p-3 text-navy-900 shadow-sm sm:p-5">
+              <p class="text-xs font-semibold text-emerald-700 sm:text-sm">Project Based</p>
+              <p class="mt-2 text-2xl font-extrabold sm:mt-3 sm:text-3xl">6</p>
+              <p class="text-xs text-slate-600 sm:text-sm">program utama</p>
+            </div>
+            <div class="rounded-lg bg-emerald-600 p-3 shadow-sm sm:p-5">
+              <p class="text-xs font-semibold text-emerald-50 sm:text-sm">Digital Skill</p>
+              <p class="mt-2 text-2xl font-extrabold sm:mt-3 sm:text-3xl">IT</p>
+              <p class="text-xs text-emerald-50 sm:text-sm">future-ready students</p>
+            </div>
+            <div class="col-span-2 rounded-lg bg-white p-3 text-navy-900 shadow-sm sm:p-5">
+              <p class="font-bold">Learning Path</p>
+              <div class="mt-4 grid gap-3">
+                <span class="h-3 rounded-full bg-emerald-100"><span class="block h-3 w-4/5 rounded-full bg-emerald-600"></span></span>
+                <span class="h-3 rounded-full bg-emerald-100"><span class="block h-3 w-3/5 rounded-full bg-emerald-600"></span></span>
+                <span class="h-3 rounded-full bg-emerald-100"><span class="block h-3 w-11/12 rounded-full bg-emerald-600"></span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

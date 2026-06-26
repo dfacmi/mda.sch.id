@@ -1,0 +1,39 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
+import { advantages } from '@/data/site';
+---
+
+<BaseLayout title="About">
+  <section class="section-padding bg-slate-50">
+    <div class="container-page">
+      <SectionHeader eyebrow="About MDA" title="School profile" description="Muslim Digital Academy adalah sekolah berbasis IT yang membantu siswa mengembangkan adab, kreativitas, dan keterampilan digital melalui pembelajaran modern yang terarah." />
+    </div>
+  </section>
+
+  <section class="section-padding">
+    <div class="container-page grid gap-6 md:grid-cols-2">
+      <div class="rounded-lg border border-slate-200 p-6">
+        <h2 class="text-2xl font-bold text-navy-900">Vision</h2>
+        <p class="mt-4 leading-8">Menjadi lembaga pendidikan digital islami yang mencetak generasi kreatif, adaptif, berakhlak, dan siap berkarya di era teknologi.</p>
+      </div>
+      <div class="rounded-lg border border-slate-200 p-6">
+        <h2 class="text-2xl font-bold text-navy-900">Mission</h2>
+        <ul class="mt-4 space-y-3 leading-8">
+          <li>Menguatkan adab dan karakter muslim dalam proses belajar.</li>
+          <li>Menyediakan pembelajaran IT yang praktis dan relevan.</li>
+          <li>Mendorong siswa menghasilkan portofolio karya digital.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding bg-slate-50">
+    <div class="container-page">
+      <SectionHeader eyebrow="Advantages" title="Keunggulan MDA" />
+      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {advantages.map((item) => <div class="rounded-lg bg-white p-5 font-semibold leading-7 text-navy-900 shadow-sm">{item}</div>)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

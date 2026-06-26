@@ -1,0 +1,48 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
+import { existsSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+const galleryDir = join(process.cwd(), 'public', 'images', 'gallery');
+const galleryImages = existsSync(galleryDir)
+  ? readdirSync(galleryDir)
+      .filter((file) => /\.(jpe?g|png|webp|avif)$/i.test(file))
+      .map((file, index) => ({
+        src: `/images/gallery/${encodeURIComponent(file)}`,
+        alt: `Dokumentasi kegiatan Muslim Digital Academy ${index + 1}`
+      }))
+  : [];
+---
+
+<BaseLayout title="Gallery">
+  <section class="section-padding bg-slate-50">
+    <div class="container-page">
+      <SectionHeader eyebrow="Gallery" title="Dokumentasi kegiatan MDA" description="Ruang untuk menampilkan aktivitas siswa, event sekolah, dan hasil karya digital." />
+      {
+        galleryImages.length > 0 ? (
+          <div class="mt-10 columns-1 gap-4 sm:columns-2 sm:gap-5 lg:columns-3">
+            {galleryImages.map((image, index) => (
+              <figure class="reveal mb-4 break-inside-avoid overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-soft sm:mb-5">
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  class:list={['w-full object-cover transition duration-500 hover:scale-105', index % 3 === 0 ? 'aspect-[4/5]' : 'aspect-[4/3]']}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+            ))}
+          </div>
+        ) : (
+          <div class="reveal mt-10 rounded-lg border border-dashed border-emerald-200 bg-white p-8 text-center shadow-sm">
+            <h2 class="text-xl font-bold text-navy-900">Gallery photos are ready to load</h2>
+            <p class="mx-auto mt-3 max-w-2xl leading-7 text-slate-600">
+              Tambahkan foto ke folder <span class="font-semibold text-emerald-700">public/images/gallery/</span>, lalu halaman ini akan otomatis menampilkannya.
+            </p>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

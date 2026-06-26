@@ -1,0 +1,19 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
+import ProgramCard from '@/components/ProgramCard.astro';
+import CharacterBuilding from '@/components/CharacterBuilding.astro';
+import { programs } from '@/data/site';
+---
+
+<BaseLayout title="Programs">
+  <section class="section-padding bg-slate-50">
+    <div class="container-page">
+      <SectionHeader eyebrow="Programs" title="Program utama MDA" description="Enam jalur pembelajaran digital untuk membangun kreativitas, kemampuan problem solving, dan portofolio siswa." />
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {programs.map((program) => <ProgramCard {...program} />)}
+      </div>
+    </div>
+  </section>
+  <CharacterBuilding />
+</BaseLayout>

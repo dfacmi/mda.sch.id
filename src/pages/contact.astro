@@ -1,0 +1,55 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
+import { site } from '@/data/site';
+---
+
+<BaseLayout title="Contact">
+  <section class="section-padding bg-slate-50">
+    <div class="container-page">
+      <SectionHeader eyebrow="Contact" title="Hubungi Muslim Digital Academy" description="Tim kami siap membantu menjawab pertanyaan seputar program, jadwal belajar, dan pendaftaran." />
+    </div>
+  </section>
+
+  <section class="section-padding">
+    <div class="container-page grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+      <div class="space-y-4">
+        <div class="reveal rounded-lg border border-slate-200 p-5 transition hover:-translate-y-1 hover:shadow-soft">
+          <p class="text-sm font-bold uppercase tracking-widest text-emerald-600">Address</p>
+          <p class="mt-2 font-semibold text-navy-900">{site.address}</p>
+        </div>
+        <div class="reveal rounded-lg border border-slate-200 p-5 transition hover:-translate-y-1 hover:shadow-soft">
+          <p class="text-sm font-bold uppercase tracking-widest text-emerald-600">Email</p>
+          <p class="mt-2 font-semibold text-navy-900">{site.email}</p>
+        </div>
+        <a href={`https://wa.me/${site.whatsapp}`} class="reveal block rounded-lg border border-slate-200 p-5 transition hover:-translate-y-1 hover:border-emerald-200 hover:shadow-soft">
+          <p class="text-sm font-bold uppercase tracking-widest text-emerald-600">WhatsApp</p>
+          <p class="mt-2 font-semibold text-navy-900">{site.whatsappLabel}</p>
+        </a>
+        <div class="grid aspect-video place-items-center rounded-lg bg-slate-100 text-sm font-semibold text-slate-500">
+          Embedded map placeholder
+        </div>
+      </div>
+      <form class="reveal rounded-lg border border-slate-200 p-6 shadow-sm" name="contact" method="POST" data-netlify="true">
+        <input type="hidden" name="form-name" value="contact" />
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="grid gap-2 text-sm font-semibold text-navy-900">
+            Name
+            <input class="rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-emerald-600" name="name" required />
+          </label>
+          <label class="grid gap-2 text-sm font-semibold text-navy-900">
+            Email
+            <input class="rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-emerald-600" type="email" name="email" required />
+          </label>
+        </div>
+        <label class="mt-4 grid gap-2 text-sm font-semibold text-navy-900">
+          Message
+          <textarea class="min-h-36 rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-emerald-600" name="message" required></textarea>
+        </label>
+        <button class="mt-5 rounded-lg bg-emerald-600 px-6 py-3 font-bold text-white transition hover:bg-emerald-700" type="submit">
+          Send Message
+        </button>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
